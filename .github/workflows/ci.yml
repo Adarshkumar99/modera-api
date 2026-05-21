@@ -23,7 +23,6 @@
       
 #       - name: Scan for known security vulnerabilities in gems used
 #         run: bin/bundler-audit
-      
 #   lint:
 #     runs-on: ubuntu-latest
 #     env:
@@ -49,4 +48,3 @@
 
 #       - name: Lint code for consistent style
 #         run: bin/rubocop -f github
-

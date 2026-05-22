@@ -5,11 +5,11 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   namespace :api do
     namespace :v1 do
-      namespace :auth do
-        post   "signup", to: "auth#signup"
-        post   "login",  to: "auth#login"
-        get    "me",     to: "auth#me"
-      end
+      post   "signup", to: "auth#signup"
+      post   "login",  to: "auth#login"
+      get    "me",     to: "auth#me"
+      delete "logout",  to: "auth#logout"
+      delete "account", to: "auth#destroy"
     end
   end
   get "/health", to: proc { [200, {}, [{ status: "ok" }.to_json]] }

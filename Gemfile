@@ -62,3 +62,5 @@ group :development, :test do
   gem "factory_bot_rails", "~> 6.5"
   gem "faker", "~> 3.8"
 end
+
+gem "active_model_serializers", "~> 0.10.16"

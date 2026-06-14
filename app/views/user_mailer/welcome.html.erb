@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to ModeraAI</title>
+</head>
+<body style="margin:0;padding:0;background:#0f0f14;font-family:'Helvetica Neue',Arial,sans-serif;">
+
+  <!-- Hidden preheader text shown in inbox preview -->
+  <span style="display:none;max-height:0;overflow:hidden;mso-hide:all;">
+    Your ModeraAI account is ready! Start moderating toxic comments with AI today. 🎉
+  </span>
+
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0f0f14;padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <table width="580" cellpadding="0" cellspacing="0" border="0" style="max-width:580px;width:100%;">
+
+          <!-- ── LOGO ── -->
+          <tr>
+            <td align="center" style="padding-bottom:28px;">
+              <a href="<%= @dashboard_url %>" style="text-decoration:none;">
+                <span style="font-size:24px;font-weight:800;color:#4F8EF7;">Modera</span><span style="font-size:24px;font-weight:800;color:#7C3AED;">AI</span>
+              </a>
+            </td>
+          </tr>
+
+          <!-- ── HERO CARD ── -->
+          <tr>
+            <td style="background:#16162a;border:1px solid rgba(255,255,255,0.09);border-radius:18px;padding:44px 40px;text-align:center;">
+
+              <div style="font-size:52px;line-height:1;margin-bottom:20px;">🎉</div>
+
+              <h1 style="margin:0 0 14px;font-size:26px;font-weight:700;color:#f1f5f9;letter-spacing:-0.4px;line-height:1.3;">
+                Welcome aboard, <%= @user.name.split(" ").first %>!
+              </h1>
+
+              <p style="margin:0 0 6px;font-size:15px;color:#94a3b8;line-height:1.7;">
+                Your <strong style="color:#f1f5f9;">ModeraAI</strong> account is all set.
+                You're on the <strong style="color:#818cf8;">Free plan</strong> —
+                50 AI analyses/month included.
+              </p>
+              <p style="margin:0 0 32px;font-size:14px;color:#64748b;">
+                No credit card needed. Upgrade anytime from your dashboard.
+              </p>
+
+              <a href="<%= @dashboard_url %>"
+                 style="display:inline-block;background:#6366f1;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;padding:15px 38px;border-radius:10px;letter-spacing:0.1px;">
+                Open My Dashboard →
+              </a>
+
+            </td>
+          </tr>
+
+          <!-- ── FEATURES ── -->
+          <tr>
+            <td style="padding:28px 0 0;">
+              <p style="margin:0 0 16px;text-align:center;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#64748b;">
+                Everything you get with ModeraAI
+              </p>
+
+              <!-- Feature row -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
+                <tr>
+                  <td style="background:#16162a;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px 18px;">
+                    <table cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:22px;padding-right:14px;vertical-align:middle;">🎯</td>
+                        <td style="vertical-align:middle;">
+                          <div style="font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:2px;">Manual Analysis</div>
+                          <div style="font-size:13px;color:#94a3b8;line-height:1.5;">Paste up to 50 comments — instant AI classification in Hinglish, Hindi &amp; English</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
+                <tr>
+                  <td style="background:#16162a;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px 18px;">
+                    <table cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:22px;padding-right:14px;vertical-align:middle;">📺</td>
+                        <td style="vertical-align:middle;">
+                          <div style="font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:2px;">YouTube Auto-Moderation</div>
+                          <div style="font-size:13px;color:#94a3b8;line-height:1.5;">Connect your channel — AI automatically flags toxic, spam, and hate speech comments</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
+                <tr>
+                  <td style="background:#16162a;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px 18px;">
+                    <table cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:22px;padding-right:14px;vertical-align:middle;">📸</td>
+                        <td style="vertical-align:middle;">
+                          <div style="font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:2px;">
+                            Instagram Moderation
+                            <span style="font-size:11px;background:rgba(99,102,241,0.15);color:#818cf8;padding:2px 7px;border-radius:4px;margin-left:6px;font-weight:500;">Starter+</span>
+                          </div>
+                          <div style="font-size:13px;color:#94a3b8;line-height:1.5;">Moderate comments on all your posts and reels automatically</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
+                <tr>
+                  <td style="background:#16162a;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px 18px;">
+                    <table cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td style="font-size:22px;padding-right:14px;vertical-align:middle;">💬</td>
+                        <td style="vertical-align:middle;">
+                          <div style="font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:2px;">
+                            Telegram Alerts
+                            <span style="font-size:11px;background:rgba(99,102,241,0.15);color:#818cf8;padding:2px 7px;border-radius:4px;margin-left:6px;font-weight:500;">Pro+</span>
+                          </div>
+                          <div style="font-size:13px;color:#94a3b8;line-height:1.5;">Get instant Telegram notifications when harmful comments are detected</div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+
+          <!-- ── UPGRADE NUDGE ── -->
+          <tr>
+            <td style="padding:20px 0 0;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="background:rgba(99,102,241,0.07);border:1px solid rgba(99,102,241,0.18);border-radius:12px;padding:20px 22px;">
+                <tr>
+                  <td>
+                    <p style="margin:0 0 10px;font-size:14px;font-weight:600;color:#818cf8;">🚀 Need more? Upgrade anytime.</p>
+                    <p style="margin:0;font-size:13px;color:#94a3b8;line-height:1.9;">
+                      <strong style="color:#c7d2fe;">Starter — ₹299/month</strong> &nbsp;·&nbsp; 1,500 analyses/month + Instagram<br>
+                      <strong style="color:#c7d2fe;">Pro — ₹799/month</strong> &nbsp;·&nbsp; 5,000 analyses/month + Telegram alerts<br>
+                      <strong style="color:#c7d2fe;">Agency — ₹2,499/month</strong> &nbsp;·&nbsp; Unlimited + multiple connected accounts
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ── FOOTER ── -->
+          <tr>
+            <td style="padding:32px 0 0;">
+              <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;text-align:center;">
+                <p style="margin:0 0 6px;font-size:12px;color:#475569;line-height:1.6;">
+                  You received this email because you created an account at
+                  <a href="https://moderaai.com" style="color:#6366f1;text-decoration:none;">moderaai.com</a>
+                </p>
+                <p style="margin:0;font-size:12px;color:#475569;">
+                  © <%= Time.current.year %> ModeraAI &nbsp;·&nbsp; Made in India 🇮🇳 &nbsp;·&nbsp;
+                  <a href="https://moderaai.com/privacy" style="color:#475569;text-decoration:none;">Privacy Policy</a>
+                  &nbsp;·&nbsp;
+                  <a href="https://moderaai.com/terms" style="color:#475569;text-decoration:none;">Terms</a>
+                </p>
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

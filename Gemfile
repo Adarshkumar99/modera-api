@@ -50,17 +50,33 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 end
 
+gem "omniauth-google-oauth2"
+gem "omniauth-rails_csrf_protection"
+gem "google-apis-youtube_v3"
+gem "googleauth"
+gem "telegram-bot-ruby"
+gem "httparty"
+
+
+
+
 gem "jwt"
 gem "bcrypt"
 gem "sidekiq"
 gem "redis"
+gem "sidekiq-cron"
 gem "dotenv-rails"
 gem "kaminari"
+
+# Rate limiting / throttling — protects login, signup, and AI-analysis
+# endpoints from brute-force and abuse.
+gem "rack-attack"
 
 group :development, :test do
   gem "rspec-rails", "~> 8.0"
   gem "factory_bot_rails", "~> 6.5"
   gem "faker", "~> 3.8"
+  gem "rails-pg-extras-mcp"
 end
 
 gem "active_model_serializers", "~> 0.10.16"

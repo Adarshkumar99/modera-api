@@ -32,3 +32,4 @@
 /config/*.key
 
 .env
+.cursor/mcp.json

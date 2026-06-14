@@ -1,0 +1,11 @@
+:queues:
+  - default
+
+:schedule:
+  youtube_all_users:
+    cron: "*/1 * * * *"   # 1 min, production mein */30
+    class: "YoutubeAllUsersJob"
+
+  instagram_all_users:
+    cron: "*/1 * * * *"
+    class: "InstagramAllUsersJob"

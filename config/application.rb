@@ -18,10 +18,11 @@ require "action_cable/engine"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-module SiftlyApi
+module ModeraAiApi
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
+    config.api_only = true
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
@@ -33,6 +34,12 @@ module SiftlyApi
     #
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
+
+    # OmniAuth ke liye session middleware add karo
+    config.middleware.use ActionDispatch::Cookies
+    config.middleware.use ActionDispatch::Session::CookieStore, key: "_modera_session",  same_site: :lax, secure: false
+    config.session_store :cookie_store, key: "_modera_session"
+    config.middleware.use ActionDispatch::Flash
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")

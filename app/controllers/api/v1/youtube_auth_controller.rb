@@ -1,7 +1,7 @@
 # Handles YouTube OAuth connection flow via OmniAuth
 class Api::V1::YoutubeAuthController < ApplicationController
   # These actions are called by Google/OmniAuth — no JWT token available here
-  skip_before_action :authenticate_request, only: [:callback, :failure]
+  skip_before_action :authenticate_request, only: [ :callback, :failure ]
 
   # ── OLD APPROACH (commented out) ──
   # Session-based callback — abandoned because session wasn't reliable

@@ -1,7 +1,7 @@
 # Handles user authentication — signup, login, logout, and account management
 class Api::V1::AuthController < ApplicationController
   # These actions are public — no JWT token required
-  skip_before_action :authenticate_request, only: [:login, :signup, :forgot_password, :reset_password]
+  skip_before_action :authenticate_request, only: [ :login, :signup, :forgot_password, :reset_password ]
 
   # POST /api/v1/signup
   # Create a new user account and return a JWT token
@@ -108,8 +108,8 @@ class Api::V1::AuthController < ApplicationController
     end
 
     # Validate new password
-    if params[:password].blank? || params[:password].length < 5
-      return render json: { error: "Password must be at least 5 characters." },
+    if params[:password].blank? || params[:password].length < 10
+      return render json: { error: "Password must be at least 10 characters." },
                     status: :unprocessable_entity
     end
 

@@ -14,7 +14,7 @@ class UserMailer < ApplicationMailer
       { icon: "🎯", title: "Manual Analysis",   desc: "Paste up to 50 comments and get instant AI classification" },
       { icon: "📺", title: "YouTube",           desc: "Connect your channel — auto-detect toxic comments on all videos" },
       { icon: "📸", title: "Instagram",         desc: "Moderate comments on all your posts automatically (Starter+)" },
-      { icon: "💬", title: "Telegram Alerts",   desc: "Get real-time notifications when harmful comments are found (Pro+)" },
+      { icon: "💬", title: "Telegram Alerts",   desc: "Get real-time notifications when harmful comments are found (Pro+)" }
     ]
 
     mail(

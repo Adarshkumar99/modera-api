@@ -29,19 +29,19 @@ class TelegramController < ApplicationController
 
   # Telegram sends back whatever secret_token we registered via setWebhook
   # in the "X-Telegram-Bot-Api-Secret-Token" header on every request.
-  # If TELEGRAM_WEBHOOK_SECRET isn't configured, skip the check (dev mode)
-  # but log a warning so it doesn't go unnoticed.
   def verify_telegram_secret!
     expected = ENV["TELEGRAM_WEBHOOK_SECRET"]
 
     if expected.blank?
-      Rails.logger.warn "TELEGRAM_WEBHOOK_SECRET not set — webhook is unauthenticated!"
-      return
+      Rails.logger.error "TELEGRAM_WEBHOOK_SECRET is not configured"
+      return head :service_unavailable
     end
 
     received = request.headers["X-Telegram-Bot-Api-Secret-Token"]
 
-    unless ActiveSupport::SecurityUtils.secure_compare(expected, received.to_s)
+    unless received.present? &&
+           received.bytesize == expected.bytesize &&
+           ActiveSupport::SecurityUtils.secure_compare(expected, received)
       head :unauthorized
     end
   end

@@ -103,7 +103,7 @@ class InstagramModerationJob < ApplicationJob
         existing_comment_ids << comment_id
 
         # ── Step 7: Auto-delete if toxic or hate speech ──
-        if result[:label].in?(["toxic", "hate_speech"])
+        if result[:label].in?([ "toxic", "hate_speech" ])
           begin
             delete_res = HTTParty.delete(
               "https://graph.instagram.com/v21.0/#{comment_id}",

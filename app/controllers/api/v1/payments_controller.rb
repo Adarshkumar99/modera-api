@@ -1,6 +1,5 @@
 # Payments controller — subscription create, verify, cancel
 class Api::V1::PaymentsController < ApplicationController
-
   # POST /api/v1/payments/create_subscription
   # Frontend se plan name aata hai → Razorpay subscription banao
   def create_subscription
@@ -20,6 +19,13 @@ class Api::V1::PaymentsController < ApplicationController
       user:      current_user
     )
 
+    local_subscription = current_user.subscription || current_user.build_subscription
+    local_subscription.update!(
+      razorpay_sub_id: subscription.id,
+      plan:            plan,
+      status:          "inactive"
+    )
+
     render json: {
       subscription_id: subscription.id,
       key_id:          ENV.fetch("RAZORPAY_KEY_ID")
@@ -35,7 +41,13 @@ class Api::V1::PaymentsController < ApplicationController
     razorpay_payment_id    = params[:razorpay_payment_id]
     razorpay_subscription_id = params[:razorpay_subscription_id]
     razorpay_signature     = params[:razorpay_signature]
-    plan                   = params[:plan]
+
+    subscription = current_user.subscription
+    unless subscription&.razorpay_sub_id == razorpay_subscription_id &&
+           subscription.plan.present?
+      return render json: { error: "Subscription does not match this account." },
+                    status: :unprocessable_entity
+    end
 
     # Signature verify karo — tamper check
     # Subscription payments ke liye signature formula gem se alag hai:
@@ -46,7 +58,9 @@ class Api::V1::PaymentsController < ApplicationController
       ENV.fetch("RAZORPAY_KEY_SECRET"),
       payload
     )
-    valid = ActiveSupport::SecurityUtils.secure_compare(expected, razorpay_signature.to_s)
+    supplied_signature = razorpay_signature.to_s
+    valid = supplied_signature.bytesize == expected.bytesize &&
+            ActiveSupport::SecurityUtils.secure_compare(expected, supplied_signature)
 
     unless valid
       return render json: { error: "Invalid payment signature — possible fraud" },
@@ -55,21 +69,18 @@ class Api::V1::PaymentsController < ApplicationController
 
     # DB update karo
     ActiveRecord::Base.transaction do
-      # Subscription record update/create
-      subscription = current_user.subscription || current_user.build_subscription
       subscription.update!(
-        razorpay_sub_id:    razorpay_subscription_id,
         razorpay_payment_id: razorpay_payment_id,
         status:             "active",
         current_period_end: 1.month.from_now.to_date
       )
 
       # User ka plan upgrade karo
-      current_user.update!(plan: plan)
+      current_user.update!(plan: subscription.plan)
     end
 
     render json: {
-      message: "Payment successful! Plan upgraded to #{plan}",
+      message: "Payment successful! Plan upgraded to #{subscription.plan}",
       plan:    current_user.plan
     }, status: :ok
 

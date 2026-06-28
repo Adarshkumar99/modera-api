@@ -10,13 +10,13 @@ module ExceptionHandler
 
   included do
     # Malformed/invalid JWT — e.g. signature mismatch or bad format
-    rescue_from ExceptionHandler::InvalidToken do |e|
-      render json: { error: e.message }, status: :unauthorized
+    rescue_from ExceptionHandler::InvalidToken do
+      render json: { error: "Invalid authentication token." }, status: :unauthorized
     end
 
     # Valid JWT but expired — user needs to log in again
-    rescue_from ExceptionHandler::ExpiredToken do |e|
-      render json: { error: e.message }, status: :unauthorized
+    rescue_from ExceptionHandler::ExpiredToken do
+      render json: { error: "Authentication token has expired." }, status: :unauthorized
     end
 
     # General unauthorized access — e.g. accessing another user's resource
@@ -25,8 +25,8 @@ module ExceptionHandler
     end
 
     # DB record not found — e.g. Comment.find(999) where 999 doesn't exist
-    rescue_from ActiveRecord::RecordNotFound do |e|
-      render json: { error: e.message }, status: :not_found
+    rescue_from ActiveRecord::RecordNotFound do
+      render json: { error: "Record not found." }, status: :not_found
     end
 
     # DB validation failed — e.g. create! or save! with invalid data

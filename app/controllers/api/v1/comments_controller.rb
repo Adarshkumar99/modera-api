@@ -1,6 +1,5 @@
 # Handles manual comment analysis and comment history
 class Api::V1::CommentsController < ApplicationController
-
   # POST /api/v1/comments/analyze
   # Accept comments from frontend, run AI analysis, save results
   def analyze
@@ -32,7 +31,7 @@ class Api::V1::CommentsController < ApplicationController
     # this inside ActiveRecord::Base.transaction would hold a DB connection
     # (and any locks) open for the entire duration of N slow HTTP calls,
     # risking connection-pool exhaustion under load.
-    analyzed = texts.map { |text| [text, AiClassifierService.analyze(text)] }
+    analyzed = texts.map { |text| [ text, AiClassifierService.analyze(text) ] }
 
     results = []
 

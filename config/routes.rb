@@ -22,7 +22,7 @@ Rails.application.routes.draw do
       post   "instagram/comments/:comment_id/hide", to: "instagram#hide_comment"
       delete "instagram/disconnect", to: "instagram#disconnect"
 
-      resources :comments, only: [:index, :show] do
+      resources :comments, only: [ :index, :show ] do
         collection do
           post :analyze
         end
@@ -54,7 +54,7 @@ Rails.application.routes.draw do
   post "/telegram/webhook",        to: "telegram#webhook"
   get  "/auth/youtube/callback",   to: "api/v1/youtube_auth#callback"
   get  "/auth/failure",            to: "api/v1/youtube_auth#failure"
-  get  "/health", to: proc { [200, {}, [{ status: "ok" }.to_json]] }
+  get  "/health", to: proc { [ 200, {}, [ { status: "ok" }.to_json ] ] }
 
   if Rails.env.development?
     mount RailsPgExtrasMcp::App.build => "/pg-extras-mcp"

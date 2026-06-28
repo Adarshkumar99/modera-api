@@ -1,7 +1,7 @@
 # Instagram OAuth controller — handles Instagram account connection flow
 class Api::V1::InstagramAuthController < ApplicationController
   # Skip JWT authentication for callback (Instagram calls this directly, no token)
-  skip_before_action :authenticate_request, only: [:callback]
+  skip_before_action :authenticate_request, only: [ :callback ]
 
   # Generates Instagram OAuth URL and sends it to frontend
   def auth_url
@@ -31,8 +31,6 @@ class Api::V1::InstagramAuthController < ApplicationController
     code  = params[:code]
 
     # Log first 10 chars of code only (security — don't log full code)
-    Rails.logger.info "IG Callback — state: #{state}, code: #{code&.first(10)}"
-
     # Find the user who initiated this OAuth flow using the state we saved earlier
     user = User.find_by(instagram_oauth_state: state)
 
@@ -54,15 +52,13 @@ class Api::V1::InstagramAuthController < ApplicationController
         code:          code                  # The one-time code Instagram gave us
       }
     )
-    Rails.logger.info "Short-lived token response: #{token_res.parsed_response.inspect}"
-
     # Extract token and Instagram user ID from response
     short_token = token_res.parsed_response["access_token"]
     ig_user_id  = token_res.parsed_response["user_id"]
 
     # If token missing, exchange failed — redirect with error
     unless short_token
-      Rails.logger.error "IG — token exchange failed: #{token_res.parsed_response.inspect}"
+      Rails.logger.error "IG short-lived token exchange failed with status #{token_res.code}"
       return redirect_to "#{ENV['FRONTEND_URL']}/dashboard?instagram=failed&reason=token_error",
         allow_other_host: true
     end
@@ -76,8 +72,6 @@ class Api::V1::InstagramAuthController < ApplicationController
         access_token:  short_token           # Pass the short token to get a long one
       }
     )
-    Rails.logger.info "Long-lived token response: #{long_token_res.parsed_response.inspect}"
-
     long_token = long_token_res.parsed_response["access_token"]
     # Use returned expiry or default to 60 days (5184000 seconds) as fallback
     expires_in = long_token_res.parsed_response["expires_in"] || 5184000
@@ -97,8 +91,6 @@ class Api::V1::InstagramAuthController < ApplicationController
         access_token: long_token
       }
     )
-    Rails.logger.info "IG Me: #{me_res.parsed_response.inspect}"
-
     username = me_res.parsed_response["username"]
 
     # ── Step 4: Save or update the connected Instagram account in DB ──

@@ -20,6 +20,7 @@ class User < ApplicationRecord
   validates :email,               presence: true,
                                   uniqueness: { case_sensitive: false },
                                   format: { with: URI::MailTo::EMAIL_REGEXP }
+  validates :password,            length: { minimum: 10 }, allow_nil: true
   validates :plan,                inclusion: { in: PLANS }
   validates :monthly_usage_count, numericality: { greater_than_or_equal_to: 0 }
 

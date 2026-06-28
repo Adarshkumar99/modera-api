@@ -2,7 +2,6 @@
 # Razorpay directly yahan POST karta hai jab koi event hota hai
 # Ye ApplicationController se inherit NAHI karta — JWT auth nahi chahiye yahan
 class Api::V1::WebhooksController < ActionController::API
-
   # POST /api/v1/webhooks/razorpay
   def razorpay
     payload   = request.body.read

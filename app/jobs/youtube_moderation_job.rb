@@ -108,7 +108,7 @@ class YoutubeModerationJob < ApplicationJob
         existing_comment_ids << comment_id
 
         # ── Step 6: Auto-delete if toxic or hate speech ──
-        if result[:label].in?(["toxic", "hate_speech"])
+        if result[:label].in?([ "toxic", "hate_speech" ])
           Rails.logger.info "TOXIC detected — attempting delete #{comment_id}"
           begin
             service.delete_comment(comment_id)

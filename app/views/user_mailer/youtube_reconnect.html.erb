@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #ef4444, #dc2626); padding: 32px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .header p { color: rgba(255,255,255,0.85); margin: 8px 0 0; }
+    .body { padding: 32px; color: #333; line-height: 1.6; }
+    .warning-box { background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px; padding: 16px 20px; margin: 20px 0; font-size: 14px; color: #b91c1c; }
+    .steps { background: #f8f7ff; border-radius: 10px; padding: 20px 20px 20px 16px; margin: 24px 0; }
+    .step { display: flex; align-items: flex-start; margin-bottom: 14px; font-size: 14px; color: #444; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { background: #4f46e5; color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; margin-right: 12px; margin-top: 1px; }
+    .btn { display: block; width: fit-content; margin: 28px auto 0; background: #ef4444; color: #fff; padding: 14px 36px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 15px; }
+    .footer { text-align: center; padding: 24px; color: #999; font-size: 12px; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔗 YouTube Reconnection Required</h1>
+      <p>Auto-moderation has been paused</p>
+    </div>
+
+    <div class="body">
+      <p>Hi <%= @user.name.present? ? @user.name : @user.email %>,</p>
+      <p>Your YouTube connection has expired. Siftly can no longer monitor or moderate comments on your channel.</p>
+
+      <div class="warning-box">
+        ⛔ Auto-moderation is currently paused. Toxic comments may be visible to your audience until you reconnect.
+      </div>
+
+      <p style="font-size: 15px; font-weight: bold; color: #222;">To restore protection, follow these steps:</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <span>Click the button below to go to your Siftly dashboard</span>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <span>Click <strong>"Reconnect YouTube"</strong> in the connections section</span>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <span>Allow Siftly access to your YouTube account</span>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <span>Auto-moderation will resume immediately ✅</span>
+        </div>
+      </div>
+
+      <a href="<%= @reconnect_url %>" class="btn">Reconnect YouTube →</a>
+    </div>
+
+    <div class="footer">
+      <p>© <%= Date.today.year %> Siftly. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

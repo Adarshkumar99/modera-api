@@ -1,4 +1,5 @@
 class Api::V1::FeedbackController < ApplicationController
+  before_action :require_admin!, only: [ :flagged_words, :approve_word, :reject_word ]
 
   # POST /api/v1/comments/:comment_id/feedback
   def create
@@ -80,4 +81,11 @@ class Api::V1::FeedbackController < ApplicationController
     render json: { error: "Word not found" }, status: :not_found
   end
 
+  private
+
+  def require_admin!
+    return if current_user.admin?
+
+    render json: { error: "Admin access required." }, status: :forbidden
+  end
 end

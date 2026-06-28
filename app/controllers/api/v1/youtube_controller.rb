@@ -49,7 +49,7 @@ class Api::V1::YoutubeController < ApplicationController
     handle_youtube_auth_error(e)
   rescue => e
     Rails.logger.error "YouTube videos error: #{e.message}"
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: "Unable to fetch YouTube videos." }, status: :unprocessable_entity
   end
 
   # Fetch top-level comments for a specific video (paginated)
@@ -83,7 +83,7 @@ class Api::V1::YoutubeController < ApplicationController
     handle_youtube_auth_error(e)
   rescue => e
     Rails.logger.error "YouTube comments error: #{e.message}"
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: "Unable to fetch YouTube comments." }, status: :unprocessable_entity
   end
 
   # Permanently delete a comment by its ID
@@ -98,7 +98,8 @@ class Api::V1::YoutubeController < ApplicationController
   rescue Signet::AuthorizationError, Google::Apis::AuthorizationError => e
     handle_youtube_auth_error(e)
   rescue => e
-    render json: { error: e.message }, status: :unprocessable_entity
+    Rails.logger.error "YouTube comment deletion error: #{e.message}"
+    render json: { error: "Unable to delete the YouTube comment." }, status: :unprocessable_entity
     # NOTE: Second render below is dead code — only first render executes
     # render json: { error: e.message }, status: :unprocessable_entity
   end
@@ -117,7 +118,7 @@ class Api::V1::YoutubeController < ApplicationController
     render json: { message: "YouTube disconnected successfully" }
   rescue => e
     Rails.logger.error "YouTube disconnect error: #{e.message}"
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: "Unable to disconnect YouTube." }, status: :unprocessable_entity
   end
 
   private

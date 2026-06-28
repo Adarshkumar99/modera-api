@@ -9,7 +9,7 @@ class CreateFeedbackTables < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :comment_feedbacks, [:comment_id, :user_id], unique: true
+    add_index :comment_feedbacks, [ :comment_id, :user_id ], unique: true
     add_index :comment_feedbacks, :correct_label
 
     create_table :flagged_words do |t|

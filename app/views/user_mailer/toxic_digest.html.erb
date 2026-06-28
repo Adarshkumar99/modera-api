@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header { background: linear-gradient(135deg, #6c63ff, #4f46e5); padding: 32px; text-align: center; }
+    .header h1 { color: #fff; margin: 0; font-size: 24px; }
+    .header p { color: rgba(255,255,255,0.85); margin: 8px 0 0; }
+    .body { padding: 32px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .stat-card { background: #f8f7ff; border-radius: 10px; padding: 20px; text-align: center; }
+    .stat-card .number { font-size: 36px; font-weight: bold; color: #4f46e5; }
+    .stat-card .label { font-size: 13px; color: #666; margin-top: 4px; }
+    .section-title { font-size: 15px; font-weight: bold; color: #333; margin: 24px 0 12px; }
+    .row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; color: #444; }
+    .row:last-child { border-bottom: none; }
+    .row strong { color: #222; }
+    .btn { display: block; width: fit-content; margin: 28px auto 0; background: #4f46e5; color: #fff; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .footer { text-align: center; padding: 24px; color: #999; font-size: 12px; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🛡️ Your Daily Siftly Report</h1>
+      <p>Here is what happened <%= @period %></p>
+    </div>
+
+    <div class="body">
+      <p style="color: #555; font-size: 15px;">Hi <%= @user.name.present? ? @user.name : @user.email %>,</p>
+      <p style="color: #555; font-size: 14px; line-height: 1.6;">Siftly has been working to keep your community safe. Here is your moderation summary:</p>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="number"><%= @total_analyzed %></div>
+          <div class="label">Comments Analyzed</div>
+        </div>
+        <div class="stat-card">
+          <div class="number" style="color: #e53e3e;"><%= @toxic_deleted %></div>
+          <div class="label">Toxic Comments Removed</div>
+        </div>
+      </div>
+
+      <% if @platforms.any? %>
+        <div class="section-title">By Platform</div>
+        <% @platforms.each do |platform, count| %>
+          <div class="row">
+            <span><%= platform.to_s.capitalize %></span>
+            <strong><%= count %> removed</strong>
+          </div>
+        <% end %>
+      <% end %>
+
+      <% if @top_labels.any? %>
+        <div class="section-title">Comment Categories</div>
+        <% @top_labels.each do |label, count| %>
+          <div class="row">
+            <span><%= label.to_s.humanize %></span>
+            <strong><%= count %></strong>
+          </div>
+        <% end %>
+      <% end %>
+
+      <a href="<%= @dashboard_url %>" class="btn">View Full Report →</a>
+    </div>
+
+    <div class="footer">
+      <p>You are receiving this because you have email notifications enabled on Siftly.</p>
+      <p>© <%= Date.today.year %> Siftly. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

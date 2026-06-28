@@ -21,7 +21,8 @@ class RazorpayService
       }
     })
   rescue Razorpay::Error => e
-    raise PaymentError, "Subscription creation failed: #{e.message}"
+    Rails.logger.error "Razorpay subscription creation failed: #{e.class} #{e.message}"
+    raise PaymentError, "Unable to create the subscription."
   end
 
   def self.verify_webhook_signature(body:, signature:)
@@ -35,7 +36,8 @@ class RazorpayService
   def self.cancel_subscription(razorpay_sub_id:)
     Razorpay::Subscription.cancel(razorpay_sub_id, { cancel_at_cycle_end: 1 })
   rescue Razorpay::Error => e
-    raise PaymentError, "Cancellation failed: #{e.message}"
+    Rails.logger.error "Razorpay subscription cancellation failed: #{e.class} #{e.message}"
+    raise PaymentError, "Unable to cancel the subscription."
   end
 
   class PaymentError < StandardError; end

@@ -331,7 +331,7 @@ class AiClassifierService
       parent_label = label.to_s.split("_").first
 
       matched = keywords.find do |kw|
-        kw_variants = [kw, kw.gsub("-", " "), kw.gsub("-", "")]
+        kw_variants = [ kw, kw.gsub("-", " "), kw.gsub("-", "") ]
         text_variants.any? { |tv| kw_variants.any? { |kv| tv.include?(kv) } }
       end
 
@@ -397,7 +397,7 @@ class AiClassifierService
     return "tamil"    if text.match?(/[\u0B80-\u0BFF]/)
     return "telugu"   if text.match?(/[\u0C00-\u0C7F]/)
     return "kannada"  if text.match?(/[\u0C80-\u0CFF]/)
-    return "malayalam"if text.match?(/[\u0D00-\u0D7F]/)
+    return "malayalam" if text.match?(/[\u0D00-\u0D7F]/)
     return "mixed"    if text.match?(/[\u0900-\u097F]/)  && text.match?(/[a-z]/)
     return "hinglish" if text.match?(/\b(bhai|yaar|kya|hai|nahi|bahut|acha|mast|arre|haan|karo|tha|thi|ho|le|kar|raha|rahi|mujhe|tujhe|aap|hum)\b/)
     "english"

@@ -1,7 +1,7 @@
 # Handles all Instagram post/comment operations for connected accounts
 class Api::V1::InstagramController < ApplicationController
   # Every action requires Instagram to be connected — check karo pehle
-  before_action :require_instagram!, except: [:disconnect]
+  before_action :require_instagram!, except: [ :disconnect ]
 
   # Fetch posts/reels of the connected Instagram user (paginated)
   def posts
@@ -45,7 +45,7 @@ class Api::V1::InstagramController < ApplicationController
     render json: { posts: posts, next_cursor: has_more ? next_cursor : nil }
   rescue => e
     Rails.logger.error "Instagram posts error: #{e.message}"
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: "Unable to fetch Instagram posts." }, status: :unprocessable_entity
   end
 
   # Fetch comments on a specific post (paginated)
@@ -69,7 +69,6 @@ class Api::V1::InstagramController < ApplicationController
       query: query
     )
     Rails.logger.info "IG Comments response: #{response.code}"
-    Rails.logger.info "IG Comments body: #{response.body}"
 
     # Shape each comment — handle missing username gracefully
     comments = (response.parsed_response["data"] || []).map do |c|
@@ -88,7 +87,7 @@ class Api::V1::InstagramController < ApplicationController
     render json: { comments: comments, next_cursor: has_more ? next_cursor : nil }
   rescue => e
     Rails.logger.error "Instagram comments error: #{e.message}"
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: "Unable to fetch Instagram comments." }, status: :unprocessable_entity
   end
 
   # ── HIDDEN: hide_comment action (commented out — not in use currently) ──
@@ -126,7 +125,7 @@ class Api::V1::InstagramController < ApplicationController
       "https://graph.instagram.com/v21.0/#{comment_id}",
       query: { access_token: instagram_token }
     )
-    Rails.logger.info "IG Delete response: #{response.parsed_response.inspect}"
+    Rails.logger.info "IG Delete response status: #{response.code}"
 
     if response.parsed_response["success"]
       # Instagram confirmed deletion — mark it in our DB too
@@ -136,12 +135,12 @@ class Api::V1::InstagramController < ApplicationController
       render json: { success: true }
     else
       # Instagram returned failure — send error details to frontend
-      render json: { error: response.parsed_response.inspect },
+      render json: { error: "Instagram rejected the delete request." },
              status: :unprocessable_entity
     end
   rescue => e
     Rails.logger.error "Instagram delete error: #{e.message}"
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: "Unable to delete the Instagram comment." }, status: :unprocessable_entity
   end
 
   # Disconnect the connected Instagram account — removes stored tokens/info
@@ -152,7 +151,7 @@ class Api::V1::InstagramController < ApplicationController
     render json: { message: "Instagram disconnected successfully" }
   rescue => e
     Rails.logger.error "Instagram disconnect error: #{e.message}"
-    render json: { error: e.message }, status: :unprocessable_entity
+    render json: { error: "Unable to disconnect Instagram." }, status: :unprocessable_entity
   end
 
   private

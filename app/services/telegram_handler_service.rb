@@ -2,7 +2,6 @@
 # Docs: https://github.com/telegram-bot-sdk/telegram-bot-ruby
 # Docs: https://core.telegram.org/bots/api
 class TelegramHandlerService
-
   def initialize(update)
     @update  = update
     @message = update[:message]                                    # The actual message object
@@ -33,7 +32,7 @@ class TelegramHandlerService
 
     else
       # Non-command message in a group — check for toxicity
-      if chat_type.in?(["group", "supergroup"])
+      if chat_type.in?([ "group", "supergroup" ])
         handle_group_message(chat_id, text, @message[:message_id], from)
       end
       # Private non-command messages are ignored
@@ -125,7 +124,7 @@ class TelegramHandlerService
 
     result = AiClassifierService.analyze(text)
 
-    if result[:label].in?(["toxic", "hate_speech"])
+    if result[:label].in?([ "toxic", "hate_speech" ])
       begin
         # Delete the toxic message from the group
         @bot.api.delete_message(chat_id: chat_id, message_id: message_id)

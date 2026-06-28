@@ -37,7 +37,11 @@ module ModeraAiApi
 
     # OmniAuth ke liye session middleware add karo
     config.middleware.use ActionDispatch::Cookies
-    config.middleware.use ActionDispatch::Session::CookieStore, key: "_modera_session",  same_site: :lax, secure: false
+    config.middleware.use ActionDispatch::Session::CookieStore,
+      key: "_modera_session",
+      same_site: :lax,
+      secure: Rails.env.production?,
+      httponly: true
     config.session_store :cookie_store, key: "_modera_session"
     config.middleware.use ActionDispatch::Flash
     #

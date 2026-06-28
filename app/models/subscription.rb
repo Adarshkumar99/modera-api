@@ -4,6 +4,7 @@ class Subscription < ApplicationRecord
   STATUSES = %w[inactive active past_due cancelled].freeze
 
   validates :status, inclusion: { in: STATUSES }
+  validates :plan, inclusion: { in: User::PLANS - [ "free" ] }, allow_nil: true
 
   # Subscription active hai ya nahi
   def active?

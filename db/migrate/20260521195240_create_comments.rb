@@ -8,7 +8,7 @@ class CreateComments < ActiveRecord::Migration[8.1]
       t.string     :external_id
       t.timestamps
     end
-    add_index :comments, [:user_id, :created_at]
+    add_index :comments, [ :user_id, :created_at ]
     add_index :comments, :status
   end
 end

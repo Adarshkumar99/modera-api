@@ -7,7 +7,6 @@ The Ruby on Rails API powering **ModeraAI**, an AI comment-moderation platform b
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-database-336791?logo=postgresql&logoColor=white)
 ![Sidekiq](https://img.shields.io/badge/Sidekiq-background%20jobs-B1361E)
 ![Razorpay](https://img.shields.io/badge/Razorpay-billing-02042B?logo=razorpay&logoColor=white)
-![CI](https://github.com/Adarshkumar99/modera-api/actions/workflows/ci.yml/badge.svg)
 
 ---
 
@@ -199,15 +198,6 @@ The test suite uses RSpec with FactoryBot for fixtures and Faker for realistic s
 ## Deployment
 
 The application ships as a Docker image and is configured for deployment via [Kamal](https://kamal-deploy.org) (`config/deploy.yml`), with health checks exposed at `/health`.
-
----
-
-## Roadmap
-
-- [ ] Superadmin dashboard for platform-wide user and usage oversight
-- [ ] Expanded local-rule coverage for additional regional languages
-- [ ] Configurable per-creator moderation rules
-- [ ] Analytics dashboard for moderation trends over time
 
 ---
 

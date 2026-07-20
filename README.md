@@ -195,12 +195,6 @@ The test suite uses RSpec with FactoryBot for fixtures and Faker for realistic s
 
 ---
 
-## Deployment
-
-The application ships as a Docker image and is configured for deployment via [Kamal](https://kamal-deploy.org) (`config/deploy.yml`), with health checks exposed at `/health`.
-
----
-
 ## Author
 
 **Adarsh Kumar**
